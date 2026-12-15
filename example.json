@@ -1,0 +1,36 @@
+{
+  "resolution": "1080p",
+  "orientation": "landscape",
+  "transition": "fade",
+  "transition_seconds": 0.5,
+  "source_volume": 0.65,
+  "music": "",
+  "music_volume": 0.12,
+  "voice_volume": 1,
+  "tts": "windows",
+  "voice": "",
+  "subtitles": "none",
+  "subtitle_file": "",
+  "whisper_model": "small",
+  "language": "zh",
+  "subtitle_font": "Microsoft YaHei",
+  "burn_subtitles": true,
+  "output": "output/result.mp4",
+  "overwrite": false,
+  "clips": [
+    {
+      "path": "assets/video.mp4",
+      "start": 0,
+      "duration": 5,
+      "narration": "",
+      "voice_file": ""
+    },
+    {
+      "path": "assets/image.png",
+      "start": 0,
+      "duration": 3,
+      "narration": "这里是第二个画面的口播文案。",
+      "voice_file": ""
+    }
+  ]
+}
