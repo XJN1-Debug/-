@@ -9,7 +9,7 @@ REM Use Python 3.14: the current ML/audio wheels may not support Python 3.15 yet
 py -3.14 --version >nul 2>&1
 if errorlevel 1 (
   echo Python 3.14 (64-bit) was not found.
-  echo Please install Python 3.14.10 (64-bit), then run this file again.
+  echo Please install Python 3.14.11 (64-bit), then run this file again.
   echo Official download page: https://www.python.org/downloads/release/python-31411/
   start "" "https://www.python.org/downloads/release/python-31411/"
   pause
