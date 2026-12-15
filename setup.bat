@@ -5,13 +5,13 @@ cd /d "%~dp0"
 where ffmpeg >nul 2>&1 || (echo FFmpeg is missing. Install FFmpeg and add it to PATH first. See README.md. & pause & exit /b 1)
 where ffprobe >nul 2>&1 || (echo ffprobe is missing from PATH. & pause & exit /b 1)
 
-REM Use Python 3.12: the current ML/audio wheels may not support Python 3.15 yet.
-py -3.12 --version >nul 2>&1
+REM Use Python 3.14: the current ML/audio wheels may not support Python 3.15 yet.
+py -3.14 --version >nul 2>&1
 if errorlevel 1 (
-  echo Python 3.12 (64-bit) was not found.
-  echo Please install Python 3.12.10 (64-bit), then run this file again.
-  echo Official download page: https://www.python.org/downloads/release/python-31210/
-  start "" "https://www.python.org/downloads/release/python-31210/"
+  echo Python 3.14 (64-bit) was not found.
+  echo Please install Python 3.14.10 (64-bit), then run this file again.
+  echo Official download page: https://www.python.org/downloads/release/python-31411/
+  start "" "https://www.python.org/downloads/release/python-31411/"
   pause
   exit /b 1
 )
@@ -23,9 +23,9 @@ if exist ".venv" (
   if exist ".venv" (echo Could not remove .venv. Close programs using it and try again. & pause & exit /b 1)
 )
 
-echo Creating the Python 3.12 environment...
-py -3.12 -m venv .venv
-if errorlevel 1 (echo Could not create the Python 3.12 environment. & pause & exit /b 1)
+echo Creating the Python 3.14 environment...
+py -3.14 -m venv .venv
+if errorlevel 1 (echo Could not create the Python 3.14 environment. & pause & exit /b 1)
 
 ".venv\Scripts\python.exe" --version
 ".venv\Scripts\python.exe" -m pip install --upgrade pip
