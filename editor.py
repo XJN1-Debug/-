@@ -24,7 +24,10 @@ DEFAULT = {
 
 
 def run(args, cwd=None):
-    subprocess.run([str(a) for a in args], cwd=cwd, check=True)
+    result = subprocess.run([str(a) for a in args], cwd=cwd, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, encoding="utf-8", errors="replace")
+    if result.returncode:
+        raise RuntimeError(f"{args[0]} 执行失败 ({result.returncode}):\n{result.stderr[-4000:] or result.stdout[-4000:]}")
 
 
 def ff(*args, cwd=None):
@@ -108,7 +111,7 @@ def make_voice(text, cfg, folder, i):
         " $s.SetOutputToWaveFile($OutputWav)\n"
         " $s.Speak([IO.File]::ReadAllText($InputText))\n"
         "} finally { $s.Dispose() }\n", encoding="utf-8-sig")
-    cmd = ["powershell.exe", "-NoProfile", "-File", script, "-InputText", txt, "-OutputWav", p]
+    cmd = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", script, "-InputText", txt, "-OutputWav", p]
     if cfg["voice"]:
         cmd += ["-VoiceName", cfg["voice"]]
     run(cmd)
@@ -188,8 +191,8 @@ def merge(parts, cfg, folder, log):
             filt = ("[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]")
         else:
             filt = (
-                "[0:v]fps=30,settb=AVTB,setpts=PTS-STARTPTS[v0];"
-                "[1:v]fps=30,settb=AVTB,setpts=PTS-STARTPTS[v1];"
+                "[0:v]setpts=PTS-STARTPTS,fps=30[v0];"
+                "[1:v]setpts=PTS-STARTPTS,fps=30[v1];"
                 f"[v0][v1]xfade=transition={transition}:duration={ts(overlap)}:"
                 f"offset={ts(count-overlap)}[v];"
                 f"[0:a][1:a]acrossfade=d={ts(overlap)}[a]")
