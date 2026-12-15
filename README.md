@@ -4,10 +4,10 @@ Windows 优先的中文桌面剪辑工具。用 Python + Tkinter 组织项目，
 
 ## 安装（Windows 10/11）
 
-1. **请安装 Python 3.12.10（64 位）**：[官方安装页面](https://www.python.org/downloads/release/python-31210/)。安装时勾选 Add Python to PATH，并保留 Python Launcher 和 Tkinter。项目的自动字幕依赖需要兼容的 Windows 二进制包；Python 3.15 目前可能没有所需的 onnxruntime 安装包。可以保留电脑上已有的 Python 3.15，不必卸载。
+1. **请安装 Python 3.14.11（64 位）**：[官方安装页面](https://www.python.org/downloads/release/python-31411/)。安装时勾选 Add Python to PATH，并保留 Python Launcher 和 Tkinter。项目的自动字幕依赖需要兼容的 Windows 二进制包；当前 Python 3.15 环境未找到所需的 onnxruntime 安装包。Python 3.14 有对应的 Windows x64 预编译包。可以保留电脑上已有的 Python 3.15，不必卸载。
 2. 在 PowerShell 中运行 `winget install --id Gyan.FFmpeg -e`，或从 [FFmpeg 下载页](https://ffmpeg.org/download.html) 安装完整 Windows 构建（需要 libx264、libass/subtitles、xfade）。重开终端，验证 `ffmpeg -version` 和 `ffprobe -version`。
 3. 在仓库页面选择 Code → Download ZIP，解压到本地文件夹；也可以运行 `git clone https://github.com/XJN1-Debug/-.git ffmpeg-editor`。
-4. 双击 setup.bat。脚本固定使用 Python 3.12，并重建项目自己的 .venv 环境；安装完成后双击 start.bat 启动桌面工具。若没有 Python 3.12，脚本会打开官方安装页面并停止。
+4. 双击 setup.bat。脚本固定使用 Python 3.14，并重建项目自己的 .venv 环境；安装完成后双击 start.bat 启动桌面工具。若没有 Python 3.14，脚本会打开官方安装页面并停止。
 5. 不需要字幕识别或 Edge 配音时，可以不安装 requirements.txt，直接使用已装好的 Python 运行 `py -3 app.py`（FFmpeg 仍需安装）。
 
 ## 使用
